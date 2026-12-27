@@ -23,26 +23,76 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
 .badge{font-size:10px;font-weight:700;border-radius:18px;padding:5px 8px;display:inline-block;white-space:nowrap}.Concluído{background:#123e37;color:#62ebbc}.Em-andamento{background:#153b59;color:#8bbdff}.Bloqueado{background:#592e3a;color:#ffabb0}.Não-iniciado{background:#354459;color:#d1dfec}
 .mini{height:7px;border-radius:10px;background:#31465a;width:100px;overflow:hidden}.mini>div{height:100%;background:#25cad9}.tablewrap{max-height:535px;overflow:auto}.foot{font-size:11px;color:#91aabe;padding:20px 2px;line-height:1.8}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.sections{grid-template-columns:1fr}.milestones{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.barline{grid-template-columns:120px 1fr 45px}.wrap{padding:14px}.milestones{grid-template-columns:1fr}h1{font-size:20px}}
+.panel,.brand,.card{min-width:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.summary,.charts,.timeline{display:grid;gap:12px;margin:14px 0}
+.summary{grid-template-columns:repeat(5,1fr)}
+.charts{grid-template-columns:repeat(3,1fr)}
+.timeline{grid-template-columns:repeat(6,1fr);list-style:none;padding:0}
+.timeline li,.charts article{background:#11253c;border-radius:10px;padding:14px;font-size:13px;line-height:1.5}
+.timeline li{border-top:3px solid var(--line)}
+.timeline strong,.charts strong{display:block;margin-bottom:6px}
+.timeline .complete{border-color:var(--green)}
+.timeline .current{border-color:var(--cyan)}
+.charts .barline{grid-template-columns:27px 1fr 76px;gap:7px;font-variant-numeric:tabular-nums}
+.charts b{text-align:right}
+.charts article:last-child .fill{background:var(--amber)}
+.decision{display:flex;gap:12px 28px;flex-wrap:wrap;font-size:14px}
+.decision b{margin-right:6px}
+#snapshot{border-top:1px solid var(--line);padding-top:22px;font-size:20px}
+a{color:var(--cyan)}
+@media(max-width:1050px){.summary,.timeline{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}}
+@media(max-width:600px){.summary,.timeline{grid-template-columns:repeat(2,1fr)}.summary .card:last-child{grid-column:1/-1}.filters>*{width:100%}.logo{flex-shrink:0}.kpi .v{font-size:26px}.kpi .k{overflow-wrap:anywhere}}
 </style></head><body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>IA Express QA <span class="cyan">| Project Intelligence</span></h1><div class="sub">BDD Studio • RAG • Cypress • MCP • Orquestrador • Governança de produto</div></div></div><div class="stamp">● 28 OUT 2026 · Snapshot gerencial</div></header>
-<div class="filters"><select id="fFront"><option value="">Todas as frentes</option></select><select id="fStatus"><option value="">Todos os status</option><option>Concluído</option><option>Em andamento</option><option>Bloqueado</option><option>Não iniciado</option></select><select id="fPriority"><option value="">Todas as prioridades</option><option>Crítica</option><option>Alta</option></select><input id="fText" placeholder="Pesquisar tarefa, bloqueio, marco ou CT…"/><button onclick="resetFilters()">Limpar filtros</button></div>
-<div class="kpis"><div class="card kpi"><div class="k">Entregas mapeadas</div><div class="v" id="kTotal">29</div><div class="hint">Escopo técnico / MVP</div></div><div class="card kpi"><div class="k">Concluídas</div><div class="v green" id="kDone">13</div><div class="hint" id="kDonePct">44,8% das entregas</div></div><div class="card kpi"><div class="k">Em andamento</div><div class="v cyan" id="kDoing">6</div><div class="hint">Fluxos em evolução</div></div><div class="card kpi"><div class="k">Bloqueadas</div><div class="v red" id="kBlocked">1</div><div class="hint">RAG no dashboard</div></div><div class="card kpi"><div class="k">Progresso estimado</div><div class="v amber" id="kProgress">57,2%</div><div class="hint">Média simples das tarefas</div></div><div class="card kpi"><div class="k">CTs no ChromaDB</div><div class="v" style="color:#9bcbff">1</div><div class="hint">PBI 1001 / CT 0001</div></div></div>
+<header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>IA Express QA <span class="cyan">| Project Intelligence</span></h1><div class="sub">BDD Studio • RAG • Cypress • MCP • Orquestrador • Governança de produto</div></div></div><div class="stamp">● 27 DEZ 2026 · Missão 06</div></header>
+<section class="panel">
+  <h2>Resultados reportados</h2>
+  <p class="note">Indicadores independentes, sem soma entre suítes. <a href="#snapshot">Ver snapshot de outubro ↓</a></p>
+  <div class="summary" id="metrics"></div>
+  <div class="decision">
+    <span><b class="green">GO</b> Piloto local sintético</span>
+    <span><b class="red">NO-GO</b> Dados reais e comercialização definitiva</span>
+  </div>
+</section>
+<section class="panel" style="margin-top:16px">
+  <h2>Desempenho RAG · latência por percentil</h2>
+  <p class="note">Resultados experimentais reportados, sem SLA. Barras a partir de zero até 1.000 ms nas consultas e 80 s no cold start.</p>
+  <div class="charts" id="latency"></div>
+</section>
+<section class="panel" style="margin-top:16px">
+  <h2>Evolução das missões</h2>
+  <p class="note">Resultados reportados nas Missões 01 a 05. A Missão 06 avalia o painel.</p>
+  <ol class="timeline" id="missions"></ol>
+</section>
+<section class="panel" style="margin-top:16px">
+  <h2>Riscos atuais e próximos marcos</h2>
+  <div class="risk"><b>Escopo do piloto</b>
+    <small>O isolamento foi testado em cenário sintético. Dados reais e comercialização definitiva seguem em NO-GO.</small></div>
+  <div class="risk"><b>Desempenho experimental</b>
+    <small>A amostra de cold start é limitada. Ampliar as medições antes de definir metas de latência.</small></div>
+  <div class="risk"><b>Próximos marcos</b>
+    <small>Confirmar as pendências da Missão 02, revisar as evidências de integração e aguardar nova autorização para publicação.</small></div>
+</section>
+<h2 id="snapshot" tabindex="-1">Snapshot gerencial · 28/10/2026</h2>
+<p class="note">Todos os percentuais abaixo são históricos e refletem apenas outubro de 2026. Os filtros afetam as entregas, os gráficos e a tabela de outubro. CTs, riscos e sprints propostos refletem a base histórica completa.</p>
+<div class="filters"><select id="fFront" aria-label="Frente"><option value="">Todas as frentes</option></select><select id="fStatus" aria-label="Status"><option value="">Todos os status</option><option>Concluído</option><option>Em andamento</option><option>Bloqueado</option><option>Não iniciado</option></select><select id="fPriority" aria-label="Prioridade"><option value="">Todas as prioridades</option><option>Crítica</option><option>Alta</option></select><input id="fText" aria-label="Pesquisar tarefa, bloqueio, marco ou CT" placeholder="Pesquisar tarefa, bloqueio, marco ou CT…"/><button onclick="resetFilters()">Limpar filtros</button></div>
+<div class="kpis"><div class="card kpi"><div class="k">Entregas mapeadas</div><div class="v" id="kTotal">29</div><div class="hint">Escopo técnico / MVP</div></div><div class="card kpi"><div class="k">Concluídas</div><div class="v green" id="kDone">13</div><div class="hint" id="kDonePct">44,8% das entregas</div></div><div class="card kpi"><div class="k">Em andamento</div><div class="v cyan" id="kDoing">6</div><div class="hint">Fluxos em evolução</div></div><div class="card kpi"><div class="k">Bloqueadas</div><div class="v red" id="kBlocked">1</div><div class="hint">RAG no dashboard</div></div><div class="card kpi"><div class="k">Progresso estimado · out/26</div><div class="v amber" id="kProgress">57,2%</div><div class="hint">Média simples das tarefas</div></div><div class="card kpi"><div class="k">CTs no ChromaDB</div><div class="v" style="color:#9bcbff">1</div><div class="hint">PBI 1001 / CT 0001</div></div></div>
 <div class="sections">
-<section class="panel"><h2>Avanço por frente técnica</h2><p class="note">Média dos percentuais atribuídos a cada entrega, ponderação igual. Use os filtros para explorar.</p><div id="frontbars"></div></section>
-<section class="panel"><h2>Distribuição do backlog</h2><p class="note">Visão do conjunto filtrado por estágio de execução.</p><div class="donutRow"><div id="donut" class="donut"><div class="centerDonut"><div id="donutN">29</div><small>entregas</small></div></div><div class="legend" id="legend"></div></div></section>
+<section class="panel"><h2>Avanço por frente técnica · Histórico de outubro/2026</h2><p class="note">Média dos percentuais atribuídos a cada entrega, ponderação igual. Use os filtros para explorar.</p><div id="frontbars"></div></section>
+<section class="panel"><h2>Distribuição do backlog · Histórico de outubro/2026</h2><p class="note">Visão do conjunto filtrado por estágio de execução.</p><div class="donutRow"><div id="donut" class="donut"><div class="centerDonut"><div id="donutN">29</div><small>entregas</small></div></div><div class="legend" id="legend"></div></div></section>
 </div>
-<div class="sections"><section class="panel"><h2>Metas de avanço · 4 sprints sugeridos</h2><p class="note">Sequência proposta, sem datas contratuais. Cada sprint depende dos critérios de aceite.</p><div class="milestones">
-<div class="sprint"><strong>SPRINT 01 · Destravar</strong><span>Exibir o CT-0001 no painel; depurar app.js servido, console e fluxo de atualização; corrigir UTF-8.</span></div>
+<div class="sections"><section class="panel"><h2>Metas de avanço · 4 sprints sugeridos · Histórico de outubro/2026</h2><p class="note">Sequência proposta, sem datas contratuais. Cada sprint depende dos critérios de aceite.</p><div class="milestones">
+<div class="sprint"><strong>SPRINT 01 · Destravar</strong><span>Exibir o CT-0001 no painel; depurar script entregue, console e fluxo de atualização; corrigir UTF-8.</span></div>
 <div class="sprint"><strong>SPRINT 02 · Inteligência</strong><span>Comparar cenários, identificar lacunas e registrar decisão REUTILIZAR / EVOLUIR / DERIVAR / CRIAR com aprovação.</span></div>
 <div class="sprint"><strong>SPRINT 03 · Ponta a ponta</strong><span>Completar geração Cypress, ligar MCP/executor com isolamento e capturar logs, screenshots e evidências.</span></div>
 <div class="sprint"><strong>SPRINT 04 · Piloto</strong><span>Indexar mais CTs, medir relevância, automatizar startup, validar segurança e executar piloto comercial.</span></div></div></section>
-<section class="panel"><h2>Riscos e dependências críticas</h2><p class="note">Apoio à priorização. Nenhum destes itens é apresentado como resolvido sem validação.</p>
+<section class="panel"><h2>Riscos e dependências críticas · Histórico de outubro/2026</h2><p class="note">Apoio à priorização. Nenhum destes itens é apresentado como resolvido sem validação.</p>
 <div class="risk redline"><b>RAG não aparece na interface</b><small>Bloqueio imediato • backend HTTP já funciona; testar JS entregue e DOM.</small></div>
 <div class="risk"><b>Execução Cypress não integrada</b><small>Dependência do MVP • geração ainda tem Steps e asserções incompletos.</small></div>
 <div class="risk"><b>Corpus vetorial muito pequeno</b><small>Apenas um caso indexado • sem validação robusta de ranking.</small></div>
-<div class="risk"><b>Operação manual de ChromaDB</b><small>Servidor 8000 exige terminal aberto • planejar gestão de processos.</small></div></section></div>
-<section class="panel" style="margin-top:16px"><h2>Backlog detalhado e rastreabilidade</h2><p class="note"><span id="foundCount">29</span> atividades no filtro atual. Status suportados por evidências da conversa; percentuais intermediários são estimativas e podem ser revisados no Excel.</p>
-<div class="tablewrap"><table><thead><tr><th>ID</th><th>Frente</th><th>Entrega / meta</th><th>Status</th><th>Prioridade</th><th>Progresso</th><th>Próximo critério / evidência</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<div class="risk"><b>Operação manual de ChromaDB</b><small>Servidor exige terminal aberto • planejar gestão de processos.</small></div></section></div>
+<section class="panel" style="margin-top:16px"><h2>Backlog detalhado e rastreabilidade · Histórico de outubro/2026</h2><p class="note"><span id="foundCount" aria-live="polite">29</span> atividades no filtro atual. Status de 28/10/2026. Percentuais intermediários são estimativas da época.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Entregas de outubro"><table><thead><tr><th>ID</th><th>Frente</th><th>Entrega / meta</th><th>Status</th><th>Prioridade</th><th>Progresso</th><th>Próximo critério / evidência</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 
 <section class="panel" style="margin-top:16px">
   <h2>Histórico de Evolução</h2>
@@ -51,6 +101,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
     As atualizações anteriores são preservadas.
   </p>
 
+  <div id="december"></div>
   <div class="risk">
     <b>08/11/2026 — Automação Cypress E2E validada</b>
     <small>
@@ -74,14 +125,14 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
 <section class="panel" style="margin-top:16px">
   <h2>Histórico de Bugs e Correções</h2>
   <p class="note">
-    Problemas identificados durante o desenvolvimento,
-    suas correções e validações técnicas.
+    Registros históricos conforme as evidências de cada cenário. Os seis defeitos da Missão 03 não foram associados individualmente a estes IDs.
+    O resultado Cypress, por si só, não comprova integração automática.
   </p>
 
   <div class="risk">
     <b>BUG-001 — Preprocessador Cypress / ESBuild</b>
     <small>
-      Corrigido e validado. Ajuste na importação
+      Correção validada no cenário registrado. Ajuste na importação
       do bundler utilizado pelos testes BDD.
     </small>
   </div>
@@ -89,7 +140,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
   <div class="risk">
     <b>BUG-002 — Reconhecimento de Gherkin em português</b>
     <small>
-      Corrigido e validado. Configuração do idioma
+      Correção validada no cenário registrado. Configuração do idioma
       na Feature para execução com Cucumber.
     </small>
   </div>
@@ -105,7 +156,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
   <div class="risk">
     <b>BUG-004 — Credenciais do ambiente demonstrativo</b>
     <small>
-      Corrigido e validado. Alinhamento dos dados
+      Correção validada no cenário registrado. Alinhamento dos dados
       utilizados pela automação e pela aplicação.
     </small>
   </div>
@@ -124,26 +175,71 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
     <small>
       Mitigação inicial aplicada no Express.
       Arquivo interno retornou HTTP 404.
-      Auditoria completa ainda pendente.
+      Conclusão da auditoria completa sem confirmação.
     </small>
   </div>
 
   <div class="risk redline">
     <b>BUG-007 — Integração Cypress com o BDD Studio</b>
     <small>
-      Pendente. Execução pelo terminal validada,
-      mas integração automática à interface
-      operacional ainda não concluída.
+      Execução pelo terminal validada. Integração automática à interface sem confirmação de conclusão.
     </small>
   </div>
 </section>
 
-<footer class="foot">IA EXPRESS QA AUTOMATION AI · Base de acompanhamento consolidada em 28/10/2026. Não é um arquivo .PBIX nativo. Dashboard HTML offline e base Excel para importação no Power BI Desktop. Indicadores são snapshots; não existe ligação automática ao Git ou ChromaDB neste arquivo. Percentuais não equivalem à prontidão comercial ou esforço consumido.</footer>
+<footer class="foot">IA EXPRESS QA AUTOMATION AI · Base histórica de 28/10/2026 · Atualização executiva de 27/12/2026. Não é um arquivo .PBIX nativo. Dashboard HTML offline e base Excel para importação no Power BI Desktop. Indicadores são snapshots; não existe ligação automática ao Git ou ChromaDB neste arquivo. Percentuais não equivalem à prontidão comercial ou esforço consumido.</footer>
 </main>
 <script>
-const DATA=[{"ID": "ARC-01", "Frente": "Arquitetura", "Entrega / meta": "Backend Express e saúde", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "/api/health validado", "Evidência": "Validado por testes locais", "Bloqueio": ""}, {"ID": "ARC-02", "Frente": "Arquitetura", "Entrega / meta": "Estrutura de pastas e serviços", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Estrutura src/services, repositories, vector", "Evidência": "Arquivos exibidos no VS Code", "Bloqueio": ""}, {"ID": "BDD-01", "Frente": "BDD / Produto", "Entrega / meta": "Editor Gherkin e interface básica", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Editor funcional", "Evidência": "Dashboard visualizado", "Bloqueio": ""}, {"ID": "BDD-02", "Frente": "BDD / Produto", "Entrega / meta": "Validação estrutural do Gherkin", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "/api/analyze e painel validados", "Evidência": "Teste no navegador", "Bloqueio": ""}, {"ID": "BDD-03", "Frente": "BDD / Produto", "Entrega / meta": "Perguntas e aprovação humana", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 60, "Critério / resultado": "Fluxo atual de confirmação; integrar decisões RAG", "Evidência": "Interface e estado existentes", "Bloqueio": "Política de aprovação RAG pendente"}, {"ID": "CYP-01", "Frente": "Cypress / MCP", "Entrega / meta": "Geração inicial Feature Steps Page Object", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 65, "Critério / resultado": "/api/generate produz rascunhos", "Evidência": "API funcional; steps incompletos", "Bloqueio": "Completar E/And e asserções"}, {"ID": "CYP-02", "Frente": "Cypress / MCP", "Entrega / meta": "Execução real Cypress e evidências", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Executor conectado ao plano aprovado", "Evidência": "Não validado", "Bloqueio": ""}, {"ID": "CYP-03", "Frente": "Cypress / MCP", "Entrega / meta": "Servidor e integrações MCP", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 30, "Critério / resultado": "MCP local experimental; integração no Studio pendente", "Evidência": "Relatos de testes de MCP separados", "Bloqueio": "Integração ponta a ponta"}, {"ID": "CYP-04", "Frente": "Cypress / MCP", "Entrega / meta": "Agente orquestrador", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Regras, ferramentas e estados de decisão", "Evidência": "Diretriz definida", "Bloqueio": ""}, {"ID": "REP-01", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Repositório JSON de casos", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "list, find, create, update com versão", "Evidência": "Testado CT-0001", "Bloqueio": ""}, {"ID": "REP-02", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Identificação [PBI] [CT]", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 70, "Critério / resultado": "Padrão validado na persistência e vetor", "Evidência": "Frontend completo ainda não validado", "Bloqueio": ""}, {"ID": "REP-03", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Histórico e trilha de auditoria", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Registrar origem, revisão e aprovação", "Evidência": "Requisito definido", "Bloqueio": ""}, {"ID": "VEC-01", "Frente": "RAG / Vetores", "Entrega / meta": "ChromaDB HTTP persistente", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Heartbeat porta 8000", "Evidência": "Validado", "Bloqueio": "Servidor manual"}, {"ID": "VEC-02", "Frente": "RAG / Vetores", "Entrega / meta": "Embeddings multilíngues 384 dimensões", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "MiniLM L12 v2", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "VEC-03", "Frente": "RAG / Vetores", "Entrega / meta": "Indexação CT-0001 e metadados", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "1 vetor PBI 1001 CT 0001", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "VEC-04", "Frente": "RAG / Vetores", "Entrega / meta": "Busca vetorial e teste contrastivo", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "0,0000 / 4,7551 / 12,1012", "Evidência": "CT-009 validado", "Bloqueio": "Base com 1 caso"}, {"ID": "RAG-01", "Frente": "RAG / Integração", "Entrega / meta": "vectorSearch.py via JSON stdin", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Busca e JSON de saída", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-02", "Frente": "RAG / Integração", "Entrega / meta": "Ponte Node → Python", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "vectorSearchBridge.js", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-03", "Frente": "RAG / Integração", "Entrega / meta": "Endpoint POST /api/rag/search", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "HTTP retornou 1 caso, distância 3,3310", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-04", "Frente": "RAG / Integração", "Entrega / meta": "Exibição dos resultados RAG no dashboard", "Status": "Bloqueado", "Prioridade": "Crítica", "Progresso (%)": 65, "Critério / resultado": "Código adicionado; seção RAG não aparece no painel", "Evidência": "Último print sem seção RAG", "Bloqueio": "Inspecionar JS servido e DOM"}, {"ID": "RAG-05", "Frente": "RAG / Inteligência", "Entrega / meta": "Análise de lacunas e cobertura", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Comparar passos e sugerir melhorias", "Evidência": "Planejado; arquivo não confirmado", "Bloqueio": ""}, {"ID": "RAG-06", "Frente": "RAG / Inteligência", "Entrega / meta": "Decisões Reutilizar/Evoluir/Derivar/Criar", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Regras com revisão humana", "Evidência": "Requisito definido", "Bloqueio": ""}, {"ID": "RAG-07", "Frente": "RAG / Inteligência", "Entrega / meta": "Avaliação de relevância com múltiplos CTs", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Corpus e métricas de ranking", "Evidência": "Apenas um CT indexado", "Bloqueio": ""}, {"ID": "QA-01", "Frente": "Qualidade / Segurança", "Entrega / meta": "Testes básicos da API (Bruno)", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Health, analyze, generate, erros 400", "Evidência": "CTs já testados", "Bloqueio": ""}, {"ID": "QA-02", "Frente": "Qualidade / Segurança", "Entrega / meta": "Segredos, limites e isolamento", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 35, "Critério / resultado": "Proibição de credenciais no Git; revisão pendente", "Evidência": "Regras documentadas", "Bloqueio": "Hardening"}, {"ID": "OPS-01", "Frente": "Operação / Produto", "Entrega / meta": "Inicialização automática dos serviços", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Processo único Node/Python/Chroma", "Evidência": "Manual atualmente", "Bloqueio": ""}, {"ID": "OPS-02", "Frente": "Operação / Produto", "Entrega / meta": "Instalador, manual de operação e suporte", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 35, "Critério / resultado": "Manuais e documentação de transferência", "Evidência": "Documentos gerados; instalação não validada", "Bloqueio": ""}, {"ID": "OPS-03", "Frente": "Operação / Produto", "Entrega / meta": "Piloto end-to-end com cliente", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "BDD até Cypress/evidências", "Evidência": "Dependência de executor", "Bloqueio": ""}, {"ID": "OPS-04", "Frente": "Operação / Produto", "Entrega / meta": "MVP comercial e métricas SaaS", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Empacotamento, preço, SLA", "Evidência": "Roadmap", "Bloqueio": ""}];
+const DATA=[{"ID": "ARC-01", "Frente": "Arquitetura", "Entrega / meta": "Backend Express e saúde", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Serviço de saúde validado", "Evidência": "Validado por testes locais", "Bloqueio": ""}, {"ID": "ARC-02", "Frente": "Arquitetura", "Entrega / meta": "Estrutura de pastas e serviços", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Organização dos módulos de serviços, repositórios e vetores", "Evidência": "Arquivos exibidos no VS Code", "Bloqueio": ""}, {"ID": "BDD-01", "Frente": "BDD / Produto", "Entrega / meta": "Editor Gherkin e interface básica", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Editor funcional", "Evidência": "Dashboard visualizado", "Bloqueio": ""}, {"ID": "BDD-02", "Frente": "BDD / Produto", "Entrega / meta": "Validação estrutural do Gherkin", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Análise e painel validados", "Evidência": "Teste no navegador", "Bloqueio": ""}, {"ID": "BDD-03", "Frente": "BDD / Produto", "Entrega / meta": "Perguntas e aprovação humana", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 60, "Critério / resultado": "Fluxo atual de confirmação; integrar decisões RAG", "Evidência": "Interface e estado existentes", "Bloqueio": "Política de aprovação RAG pendente"}, {"ID": "CYP-01", "Frente": "Cypress / MCP", "Entrega / meta": "Geração inicial Feature Steps Page Object", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 65, "Critério / resultado": "Geração de rascunhos", "Evidência": "API funcional; steps incompletos", "Bloqueio": "Completar E/And e asserções"}, {"ID": "CYP-02", "Frente": "Cypress / MCP", "Entrega / meta": "Execução real Cypress e evidências", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Executor conectado ao plano aprovado", "Evidência": "Não validado", "Bloqueio": ""}, {"ID": "CYP-03", "Frente": "Cypress / MCP", "Entrega / meta": "Servidor e integrações MCP", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 30, "Critério / resultado": "MCP local experimental; integração no Studio pendente", "Evidência": "Relatos de testes de MCP separados", "Bloqueio": "Integração ponta a ponta"}, {"ID": "CYP-04", "Frente": "Cypress / MCP", "Entrega / meta": "Agente orquestrador", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Regras, ferramentas e estados de decisão", "Evidência": "Diretriz definida", "Bloqueio": ""}, {"ID": "REP-01", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Repositório JSON de casos", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "list, find, create, update com versão", "Evidência": "Testado CT-0001", "Bloqueio": ""}, {"ID": "REP-02", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Identificação [PBI] [CT]", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 70, "Critério / resultado": "Padrão validado na persistência e vetor", "Evidência": "Frontend completo ainda não validado", "Bloqueio": ""}, {"ID": "REP-03", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Histórico e trilha de auditoria", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Registrar origem, revisão e aprovação", "Evidência": "Requisito definido", "Bloqueio": ""}, {"ID": "VEC-01", "Frente": "RAG / Vetores", "Entrega / meta": "ChromaDB HTTP persistente", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Heartbeat do serviço", "Evidência": "Validado", "Bloqueio": "Servidor manual"}, {"ID": "VEC-02", "Frente": "RAG / Vetores", "Entrega / meta": "Embeddings multilíngues 384 dimensões", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "MiniLM L12 v2", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "VEC-03", "Frente": "RAG / Vetores", "Entrega / meta": "Indexação CT-0001 e metadados", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "1 vetor PBI 1001 CT 0001", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "VEC-04", "Frente": "RAG / Vetores", "Entrega / meta": "Busca vetorial e teste contrastivo", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "0,0000 / 4,7551 / 12,1012", "Evidência": "CT-009 validado", "Bloqueio": "Base com 1 caso"}, {"ID": "RAG-01", "Frente": "RAG / Integração", "Entrega / meta": "Busca vetorial em Python com entrada JSON", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Busca e JSON de saída", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-02", "Frente": "RAG / Integração", "Entrega / meta": "Ponte Node → Python", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Integração da busca vetorial em JavaScript", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-03", "Frente": "RAG / Integração", "Entrega / meta": "Serviço de busca RAG", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "HTTP retornou 1 caso, distância 3,3310", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-04", "Frente": "RAG / Integração", "Entrega / meta": "Exibição dos resultados RAG no dashboard", "Status": "Bloqueado", "Prioridade": "Crítica", "Progresso (%)": 65, "Critério / resultado": "Código adicionado; seção RAG não aparece no painel", "Evidência": "Último print sem seção RAG", "Bloqueio": "Inspecionar JS servido e DOM"}, {"ID": "RAG-05", "Frente": "RAG / Inteligência", "Entrega / meta": "Análise de lacunas e cobertura", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Comparar passos e sugerir melhorias", "Evidência": "Planejado; arquivo não confirmado", "Bloqueio": ""}, {"ID": "RAG-06", "Frente": "RAG / Inteligência", "Entrega / meta": "Decisões Reutilizar/Evoluir/Derivar/Criar", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Regras com revisão humana", "Evidência": "Requisito definido", "Bloqueio": ""}, {"ID": "RAG-07", "Frente": "RAG / Inteligência", "Entrega / meta": "Avaliação de relevância com múltiplos CTs", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Corpus e métricas de ranking", "Evidência": "Apenas um CT indexado", "Bloqueio": ""}, {"ID": "QA-01", "Frente": "Qualidade / Segurança", "Entrega / meta": "Testes básicos da API (Bruno)", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Health, analyze, generate, erros 400", "Evidência": "CTs já testados", "Bloqueio": ""}, {"ID": "QA-02", "Frente": "Qualidade / Segurança", "Entrega / meta": "Segredos, limites e isolamento", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 35, "Critério / resultado": "Proibição de credenciais no Git; revisão pendente", "Evidência": "Regras documentadas", "Bloqueio": "Hardening"}, {"ID": "OPS-01", "Frente": "Operação / Produto", "Entrega / meta": "Inicialização automática dos serviços", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Processo único Node/Python/Chroma", "Evidência": "Manual atualmente", "Bloqueio": ""}, {"ID": "OPS-02", "Frente": "Operação / Produto", "Entrega / meta": "Instalador, manual de operação e suporte", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 35, "Critério / resultado": "Manuais e documentação de transferência", "Evidência": "Documentos gerados; instalação não validada", "Bloqueio": ""}, {"ID": "OPS-03", "Frente": "Operação / Produto", "Entrega / meta": "Piloto end-to-end com cliente", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "BDD até Cypress/evidências", "Evidência": "Dependência de executor", "Bloqueio": ""}, {"ID": "OPS-04", "Frente": "Operação / Produto", "Entrega / meta": "MVP comercial e métricas SaaS", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Empacotamento, preço, SLA", "Evidência": "Roadmap", "Bloqueio": ""}];
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+// Dados reportados da Missão 06. A base DATA permanece histórica.
+const metrics = [
+  ["Regressão funcional", "33/33"],
+  ["Verificações HTTP", "81"],
+  ["Cypress", "6/6"],
+  ["Versões Python conferidas", "102/102"],
+  ["Arquivos técnicos", "14/14", "Correspondem à instalação usada na regressão"]
+];
+$("metrics").innerHTML = metrics.map(([label, value, detail]) =>
+  `<div class="card kpi"><div class="k">${label}</div><div class="v cyan">${value}</div>
+    ${detail ? `<div class="hint">${detail}</div>` : ""}</div>`
+).join("");
+
+// A linha do tempo e os marcos de dezembro compartilham os mesmos relatos.
+const missions = [
+  "Auditoria inicial concluída.",
+  "16/19 verificações iniciais. Fechamento das três pendências a confirmar.",
+  "Seis defeitos corrigidos e 33/33 verificações reportadas.",
+  "79 verificações HTTP e isolamento testado no cenário sintético.",
+  `Concluída com ${metrics[1][1]} verificações HTTP, regressão ${metrics[0][1]} e resultados experimentais de desempenho.`,
+  "Painel implementado. 90/90 asserções automatizadas aprovadas na rodada completa de 27/12/2026."
+];
+$("missions").innerHTML = missions.map((summary, i) => {
+  const style = i === 4 ? "complete" : i === 5 ? "current" : "";
+  const color = i === 4 ? "green" : i === 5 ? "cyan" : "";
+  return `<li class="${style}"><strong class="${color}">Missão 0${i+1}</strong>${summary}</li>`;
+}).join("");
+$("december").innerHTML = [5, 4, 3].map(number => `
+  <div class="risk"><b>Dezembro/2026 — Missão 0${number} · resultado reportado</b>
+    <small>${missions[number-1]}</small></div>`).join("");
+
+const benchmarks = [
+  ["Sequencial aquecido", "100 consultas", "ms", [147.76, 191.33, 388.52]],
+  ["Concorrente", "60 consultas", "ms", [495.89, 910.65, 974.66]],
+  ["Cold start", "3 amostras", "s", [63.62, 71.97, 71.97]]
+];
+const percentiles = ["P50", "P95", "P99"];
+$("latency").innerHTML = benchmarks.map(([mode, sample, unit, values]) => {
+  const limit = unit === "ms" ? 1000 : 80;
+  const bars = values.map((value, i) => `
+    <div class="barline"><span>${percentiles[i]}</span>
+      <div class="track" aria-hidden="true"><div class="fill" style="width:${100 * value / limit}%"></div></div>
+      <b>${value.toFixed(2).replace(".", ",")} ${unit}</b>
+    </div>`).join("");
+  return `<article><strong>${mode} · ${sample}</strong>${bars}</article>`;
+}).join("");
+
 const fronts=[...new Set(DATA.map(x=>x.Frente))].sort();fronts.forEach(x=>{$("fFront").innerHTML+=`<option>${esc(x)}</option>`});
 const statuses=["Concluído","Em andamento","Bloqueado","Não iniciado"];const colors=["#3ddfb4","#428cff","#ff777c","#576e85"];
 function filtered(){let f=$("fFront").value,s=$("fStatus").value,p=$("fPriority").value,q=$("fText").value.toLowerCase();return DATA.filter(x=>(!f||x.Frente===f)&&(!s||x.Status===s)&&(!p||x.Prioridade===p)&&(!q||JSON.stringify(x).toLowerCase().includes(q)))}
