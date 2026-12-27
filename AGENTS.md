@@ -15,3 +15,6 @@ Registre data, objetivo, decisão, SHA/PR, evidências, testes efetivamente exec
 
 ## Histórico de continuidade
 - 26/12/2026: proposta de adoção do protocolo documental; sem alteração de interface ou execução de testes. Próxima ação: verificar indicadores e estado do painel antes da próxima evolução.
+- 27/12/2026: Missão 06, atualização local do painel sobre e5bb9a9, sem commit ou PR. Manter os resultados reportados separados do snapshot filtrável. Consulte [estado atual](docs/contexto-compartilhado/ESTADO-ATUAL.md) e [relatório com testes e pendências](docs/relatorios-tecnicos/MISSAO-06.md). Aguardar aprovação conjunta antes de versionar ou publicar.
+- 27/12/2026: encerramento técnico sobre e5bb9a9. Parecer conjunto de gestão e especificação favorável sob condição dos ajustes finais. Consultar a [matriz de fechamento](docs/relatorios-tecnicos/MISSAO-06.md#achados). Sem commit ou PR. Aguardar autorização conjunta.
+- Missão 06 aprovada pelo Product Owner e pelo Gerente de Engenharia em 27/12/2026. A autorização cobre exclusivamente o commit local.
