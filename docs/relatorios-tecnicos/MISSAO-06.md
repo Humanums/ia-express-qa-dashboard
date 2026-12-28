@@ -43,3 +43,7 @@ Edge offline nas três larguras anteriores. Passaram as 60 asserções originais
 Histórico do roteiro inicial preservado em 60/60. A rodada completa final passou com 90/90 (30 por largura, incluindo as verificações originais). Não se acumulam reexecuções. Comparação do snapshot com a base Git considerando apenas as substituições de sanitização. Card inspecionado nas três larguras. Sem violações detectadas pelo axe-core, mensagens de console, erros de página ou requisições externas observadas.
 
 Nove capturas integrais privadas em três etapas. Leitura, largura e SHA-256 conferidos. Parecer nominal preservado em registro privado. Aguardar nova autorização conjunta para envio ao remoto, merge ou publicação.
+
+## Atualização de continuidade · 28/12/2026
+
+A restrição anterior descreve a etapa de homologação. O commit `92296b5` foi integrado pelo PR #2 em `3bae4c5`. Publicação no GitHub Pages informada na especificação da [Missão 07](MISSAO-07.md).
