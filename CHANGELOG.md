@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## 27/12/2026 · Missão 06 · não publicado
+## 28/12/2026 · Missão 07-C · homologação final
+
+- Histórico ampliado com os marcos das Missões 06 e 07. Suíte completa com 160/160 asserções e validação direcionada com 44/44 verificações. Autorizado apenas o commit local.
+- Comparação de outubro e dezembro derivada de três reclassificações gerenciais, com filtros independentes.
+- Segunda rodada operacional isolada da primeira e correspondência de BUG-004 por origem.
+- Atualizado o estado da Missão 06 após a integração do PR #2 e publicação informada no GitHub Pages.
+
+## 27/12/2026 · Missão 06 · publicada no GitHub Pages
 
 - Adicionados indicadores reportados, decisões de uso, percentis RAG e evolução das missões.
 - Separados os filtros de outubro dos resultados atuais. Mantidos os registros de evolução, bugs, riscos e sprints propostos.
@@ -17,4 +24,4 @@ O [histórico anterior](index.html#snapshot) inclui o snapshot de outubro e a va
 - DASH-006 · riscos atuais e próximos marcos em seção própria.
 - DASH-007 · card atualizado para a rodada completa de 27/12/2026, com 90/90. O roteiro inicial de 60/60 permanece como histórico.
 - GOV-001 · revisão dos arquivos públicos e generalização de referências internas. Evidências mantidas fora do repositório.
-- Missão 06 aprovada pelo Product Owner e pelo Gerente de Engenharia em 27/12/2026. A autorização cobre exclusivamente o commit local.
+- Missão 06 aprovada pelo Product Owner e pelo Gerente de Engenharia em 27/12/2026. A autorização inicial cobria exclusivamente o commit local.

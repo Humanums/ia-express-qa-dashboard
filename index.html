@@ -43,25 +43,75 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;back
 a{color:var(--cyan)}
 @media(max-width:1050px){.summary,.timeline{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}}
 @media(max-width:600px){.summary,.timeline{grid-template-columns:repeat(2,1fr)}.summary .card:last-child{grid-column:1/-1}.filters>*{width:100%}.logo{flex-shrink:0}.kpi .v{font-size:26px}.kpi .k{overflow-wrap:anywhere}}
+.trend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.trend .v{font-variant-numeric:tabular-nums}
+.compare{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:5px 16px;align-items:center;margin:12px 0;font-size:12px}
+.compare strong{grid-row:span 2}
+.pair{display:grid;grid-template-columns:30px 1fr 60px;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.pair b{text-align:right}
+.compare .pair:first-of-type .fill{background:#869db6}
+.compare .track{height:7px}
+#distribution .pair{grid-template-columns:105px 1fr 42px;font-size:13px;margin:18px 0}
+#distribution small{display:block;color:var(--muted);margin-top:3px}
+#matrix td{line-height:1.5}
+#matrix .changed{background:#103447}
+#matrix td:first-child{white-space:nowrap}
+#matrix td:last-child{min-width:210px}
+#matrix .filters{margin-bottom:12px}
+#round2 .barline{grid-template-columns:26px 1fr 94px}
+.timeline{grid-template-columns:repeat(7,1fr)}
+@media(max-width:1150px){.timeline{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.timeline{grid-template-columns:repeat(2,1fr)}.trend{grid-template-columns:1fr}.trend .card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}.trend .v{margin:0}.trend .hint{grid-column:1/-1}.compare{grid-template-columns:1fr}.compare strong{grid-row:auto}.compare{margin:17px 0}}
 </style></head><body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>IA Express QA <span class="cyan">| Project Intelligence</span></h1><div class="sub">BDD Studio • RAG • Cypress • MCP • Orquestrador • Governança de produto</div></div></div><div class="stamp">● 27 DEZ 2026 · Missão 06</div></header>
+<header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>IA Express QA <span class="cyan">| Project Intelligence</span></h1><div class="sub">BDD Studio • RAG • Cypress • MCP • Orquestrador • Governança de produto</div></div></div><div class="stamp">● Missão 07 · Implementação local</div></header>
 <section class="panel">
-  <h2>Resultados reportados</h2>
-  <p class="note">Indicadores independentes, sem soma entre suítes. <a href="#snapshot">Ver snapshot de outubro ↓</a></p>
-  <div class="summary" id="metrics"></div>
+  <h2>Evolução executiva · outubro a dezembro</h2>
+  <p class="note">Referência de 27/12/2026 · Homologação gerencial das estimativas em 28/12/2026 · Painel homologado em 28/12/2026</p>
+  <div class="trend" id="trend"></div>
+  <p class="note">Média simples das entregas. A estimativa gerencial não mede prontidão comercial nem resultados de testes.
+    <a href="#matrix">Ver matriz comparativa</a> · <a href="#snapshot">Consultar outubro</a></p>
   <div class="decision">
     <span><b class="green">GO</b> Piloto local sintético</span>
     <span><b class="red">NO-GO</b> Dados reais e comercialização definitiva</span>
   </div>
+  <div class="risk">Limitações atuais de segurança, armazenamento, dependências e estabilidade. Instalação sem caches e suporte em ambiente independente ainda pendentes.</div>
+</section>
+<div class="sections">
+  <section class="panel"><h2>Avanço por frente técnica</h2>
+    <p class="note">Média das entregas de cada frente · outubro e dezembro de 2026</p>
+    <div id="comparison"></div>
+  </section>
+  <section class="panel"><h2>Distribuição do backlog · dezembro</h2>
+    <p class="note" id="mapped"></p><div id="distribution"></div>
+    <h2>Entregas reclassificadas</h2><div id="revisions"></div>
+  </section>
+</div>
+<section class="panel" id="matrix" tabindex="-1" style="margin:16px 0">
+  <h2>Matriz de entregas · outubro e dezembro</h2>
+  <p class="note" id="coverage"></p>
+  <div id="controls" class="filters"></div>
+  <p class="note" id="matches" role="status"></p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Comparação das entregas">
+    <table><thead><tr><th>ID</th><th>Frente e entrega</th><th>Outubro</th><th>Dezembro</th><th>Base da estimativa</th></tr></thead>
+    <tbody id="currentRows"></tbody></table>
+  </div>
+</section>
+<section class="panel">
+  <h2>Resultados técnicos reportados · Missão 06</h2>
+  <p class="note">Indicadores independentes, sem soma entre suítes. <a href="#snapshot">Ver snapshot de outubro ↓</a></p>
+  <div class="summary" id="metrics"></div>
 </section>
 <section class="panel" style="margin-top:16px">
   <h2>Desempenho RAG · latência por percentil</h2>
-  <p class="note">Resultados experimentais reportados, sem SLA. Barras a partir de zero até 1.000 ms nas consultas e 80 s no cold start.</p>
+  <p class="note">Rodada 1 · Missão 06 · Experimental, sem SLA. Barras a partir de zero até 1.000 ms nas consultas e 80 s no cold start.</p>
   <div class="charts" id="latency"></div>
+  <p class="note">Rodada 2 · Operacional experimental, sem SLA. Escalas de 0 a 1.500 ms nas consultas e de 0 a 40.000 ms no cold start.</p>
+  <div class="charts" id="round2"></div>
+  <p class="note">Data exata e condições completas da segunda execução não confirmadas. As rodadas permanecem separadas e não permitem concluir melhoria ou regressão definitiva.</p>
 </section>
 <section class="panel" style="margin-top:16px">
   <h2>Evolução das missões</h2>
-  <p class="note">Resultados reportados nas Missões 01 a 05. A Missão 06 avalia o painel.</p>
+  <p class="note">Resultados reportados nas Missões 01 a 05. As Missões 06 e 07 tratam do painel.</p>
   <ol class="timeline" id="missions"></ol>
 </section>
 <section class="panel" style="margin-top:16px">
@@ -71,7 +121,7 @@ a{color:var(--cyan)}
   <div class="risk"><b>Desempenho experimental</b>
     <small>A amostra de cold start é limitada. Ampliar as medições antes de definir metas de latência.</small></div>
   <div class="risk"><b>Próximos marcos</b>
-    <small>Confirmar as pendências da Missão 02, revisar as evidências de integração e aguardar nova autorização para publicação.</small></div>
+    <small>Confirmar as pendências da Missão 02, revisar as evidências de integração e aguardar nova autorização conjunta para publicação.</small></div>
 </section>
 <h2 id="snapshot" tabindex="-1">Snapshot gerencial · 28/10/2026</h2>
 <p class="note">Todos os percentuais abaixo são históricos e refletem apenas outubro de 2026. Os filtros afetam as entregas, os gráficos e a tabela de outubro. CTs, riscos e sprints propostos refletem a base histórica completa.</p>
@@ -187,7 +237,13 @@ a{color:var(--cyan)}
   </div>
 </section>
 
-<footer class="foot">IA EXPRESS QA AUTOMATION AI · Base histórica de 28/10/2026 · Atualização executiva de 27/12/2026. Não é um arquivo .PBIX nativo. Dashboard HTML offline e base Excel para importação no Power BI Desktop. Indicadores são snapshots; não existe ligação automática ao Git ou ChromaDB neste arquivo. Percentuais não equivalem à prontidão comercial ou esforço consumido.</footer>
+<section class="panel" style="margin-top:16px" id="origins">
+  <h2>BUG-004 · correspondência por origem</h2>
+  <p class="note">O identificador do histórico do dashboard refere-se ao cenário demonstrativo. Os dois registros da plataforma têm origens distintas e preservam seus identificadores.</p>
+  <div class="risk"><b>BUG-004 · Ponte Python/Node</b><small>Correção UTF-8 · commit 3344bd1</small></div>
+  <div class="risk"><b>BUG-004 · Geração</b><small>Exigência de texto exato ou URL final · commit 08a9fb3 · relatório bf592e4</small></div>
+</section>
+<footer class="foot">IA EXPRESS QA AUTOMATION AI · Base histórica de 28/10/2026 · Referência de 27/12/2026 · Homologação gerencial das estimativas em 28/12/2026. Não é um arquivo .PBIX nativo. Dashboard HTML offline e base Excel para importação no Power BI Desktop. Indicadores são snapshots; não existe ligação automática ao Git ou ChromaDB neste arquivo. Percentuais não equivalem à prontidão comercial ou esforço consumido.</footer>
 </main>
 <script>
 const DATA=[{"ID": "ARC-01", "Frente": "Arquitetura", "Entrega / meta": "Backend Express e saúde", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Serviço de saúde validado", "Evidência": "Validado por testes locais", "Bloqueio": ""}, {"ID": "ARC-02", "Frente": "Arquitetura", "Entrega / meta": "Estrutura de pastas e serviços", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Organização dos módulos de serviços, repositórios e vetores", "Evidência": "Arquivos exibidos no VS Code", "Bloqueio": ""}, {"ID": "BDD-01", "Frente": "BDD / Produto", "Entrega / meta": "Editor Gherkin e interface básica", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Editor funcional", "Evidência": "Dashboard visualizado", "Bloqueio": ""}, {"ID": "BDD-02", "Frente": "BDD / Produto", "Entrega / meta": "Validação estrutural do Gherkin", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Análise e painel validados", "Evidência": "Teste no navegador", "Bloqueio": ""}, {"ID": "BDD-03", "Frente": "BDD / Produto", "Entrega / meta": "Perguntas e aprovação humana", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 60, "Critério / resultado": "Fluxo atual de confirmação; integrar decisões RAG", "Evidência": "Interface e estado existentes", "Bloqueio": "Política de aprovação RAG pendente"}, {"ID": "CYP-01", "Frente": "Cypress / MCP", "Entrega / meta": "Geração inicial Feature Steps Page Object", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 65, "Critério / resultado": "Geração de rascunhos", "Evidência": "API funcional; steps incompletos", "Bloqueio": "Completar E/And e asserções"}, {"ID": "CYP-02", "Frente": "Cypress / MCP", "Entrega / meta": "Execução real Cypress e evidências", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Executor conectado ao plano aprovado", "Evidência": "Não validado", "Bloqueio": ""}, {"ID": "CYP-03", "Frente": "Cypress / MCP", "Entrega / meta": "Servidor e integrações MCP", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 30, "Critério / resultado": "MCP local experimental; integração no Studio pendente", "Evidência": "Relatos de testes de MCP separados", "Bloqueio": "Integração ponta a ponta"}, {"ID": "CYP-04", "Frente": "Cypress / MCP", "Entrega / meta": "Agente orquestrador", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Regras, ferramentas e estados de decisão", "Evidência": "Diretriz definida", "Bloqueio": ""}, {"ID": "REP-01", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Repositório JSON de casos", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "list, find, create, update com versão", "Evidência": "Testado CT-0001", "Bloqueio": ""}, {"ID": "REP-02", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Identificação [PBI] [CT]", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 70, "Critério / resultado": "Padrão validado na persistência e vetor", "Evidência": "Frontend completo ainda não validado", "Bloqueio": ""}, {"ID": "REP-03", "Frente": "Dados / Rastreabilidade", "Entrega / meta": "Histórico e trilha de auditoria", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Registrar origem, revisão e aprovação", "Evidência": "Requisito definido", "Bloqueio": ""}, {"ID": "VEC-01", "Frente": "RAG / Vetores", "Entrega / meta": "ChromaDB HTTP persistente", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Heartbeat do serviço", "Evidência": "Validado", "Bloqueio": "Servidor manual"}, {"ID": "VEC-02", "Frente": "RAG / Vetores", "Entrega / meta": "Embeddings multilíngues 384 dimensões", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "MiniLM L12 v2", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "VEC-03", "Frente": "RAG / Vetores", "Entrega / meta": "Indexação CT-0001 e metadados", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "1 vetor PBI 1001 CT 0001", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "VEC-04", "Frente": "RAG / Vetores", "Entrega / meta": "Busca vetorial e teste contrastivo", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "0,0000 / 4,7551 / 12,1012", "Evidência": "CT-009 validado", "Bloqueio": "Base com 1 caso"}, {"ID": "RAG-01", "Frente": "RAG / Integração", "Entrega / meta": "Busca vetorial em Python com entrada JSON", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Busca e JSON de saída", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-02", "Frente": "RAG / Integração", "Entrega / meta": "Ponte Node → Python", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Integração da busca vetorial em JavaScript", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-03", "Frente": "RAG / Integração", "Entrega / meta": "Serviço de busca RAG", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "HTTP retornou 1 caso, distância 3,3310", "Evidência": "Validado", "Bloqueio": ""}, {"ID": "RAG-04", "Frente": "RAG / Integração", "Entrega / meta": "Exibição dos resultados RAG no dashboard", "Status": "Bloqueado", "Prioridade": "Crítica", "Progresso (%)": 65, "Critério / resultado": "Código adicionado; seção RAG não aparece no painel", "Evidência": "Último print sem seção RAG", "Bloqueio": "Inspecionar JS servido e DOM"}, {"ID": "RAG-05", "Frente": "RAG / Inteligência", "Entrega / meta": "Análise de lacunas e cobertura", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Comparar passos e sugerir melhorias", "Evidência": "Planejado; arquivo não confirmado", "Bloqueio": ""}, {"ID": "RAG-06", "Frente": "RAG / Inteligência", "Entrega / meta": "Decisões Reutilizar/Evoluir/Derivar/Criar", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "Regras com revisão humana", "Evidência": "Requisito definido", "Bloqueio": ""}, {"ID": "RAG-07", "Frente": "RAG / Inteligência", "Entrega / meta": "Avaliação de relevância com múltiplos CTs", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Corpus e métricas de ranking", "Evidência": "Apenas um CT indexado", "Bloqueio": ""}, {"ID": "QA-01", "Frente": "Qualidade / Segurança", "Entrega / meta": "Testes básicos da API (Bruno)", "Status": "Concluído", "Prioridade": "Alta", "Progresso (%)": 100, "Critério / resultado": "Health, analyze, generate, erros 400", "Evidência": "CTs já testados", "Bloqueio": ""}, {"ID": "QA-02", "Frente": "Qualidade / Segurança", "Entrega / meta": "Segredos, limites e isolamento", "Status": "Em andamento", "Prioridade": "Crítica", "Progresso (%)": 35, "Critério / resultado": "Proibição de credenciais no Git; revisão pendente", "Evidência": "Regras documentadas", "Bloqueio": "Hardening"}, {"ID": "OPS-01", "Frente": "Operação / Produto", "Entrega / meta": "Inicialização automática dos serviços", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Processo único Node/Python/Chroma", "Evidência": "Manual atualmente", "Bloqueio": ""}, {"ID": "OPS-02", "Frente": "Operação / Produto", "Entrega / meta": "Instalador, manual de operação e suporte", "Status": "Em andamento", "Prioridade": "Alta", "Progresso (%)": 35, "Critério / resultado": "Manuais e documentação de transferência", "Evidência": "Documentos gerados; instalação não validada", "Bloqueio": ""}, {"ID": "OPS-03", "Frente": "Operação / Produto", "Entrega / meta": "Piloto end-to-end com cliente", "Status": "Não iniciado", "Prioridade": "Crítica", "Progresso (%)": 0, "Critério / resultado": "BDD até Cypress/evidências", "Evidência": "Dependência de executor", "Bloqueio": ""}, {"ID": "OPS-04", "Frente": "Operação / Produto", "Entrega / meta": "MVP comercial e métricas SaaS", "Status": "Não iniciado", "Prioridade": "Alta", "Progresso (%)": 0, "Critério / resultado": "Empacotamento, preço, SLA", "Evidência": "Roadmap", "Bloqueio": ""}];
@@ -196,7 +252,7 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&
 // Dados reportados da Missão 06. A base DATA permanece histórica.
 const metrics = [
   ["Regressão funcional", "33/33"],
-  ["Verificações HTTP", "81"],
+  ["Respostas HTTP documentadas", "81"],
   ["Cypress", "6/6"],
   ["Versões Python conferidas", "102/102"],
   ["Arquivos técnicos", "14/14", "Correspondem à instalação usada na regressão"]
@@ -213,15 +269,16 @@ const missions = [
   "Seis defeitos corrigidos e 33/33 verificações reportadas.",
   "79 verificações HTTP e isolamento testado no cenário sintético.",
   `Concluída com ${metrics[1][1]} verificações HTTP, regressão ${metrics[0][1]} e resultados experimentais de desempenho.`,
-  "Painel implementado. 90/90 asserções automatizadas aprovadas na rodada completa de 27/12/2026."
+  "Publicada no GitHub Pages. 90/90 asserções automatizadas aprovadas na rodada completa de 27/12/2026.",
+  "160/160 asserções na suíte completa. 44/44 verificações direcionadas. Painel homologado localmente."
 ];
 $("missions").innerHTML = missions.map((summary, i) => {
-  const style = i === 4 ? "complete" : i === 5 ? "current" : "";
-  const color = i === 4 ? "green" : i === 5 ? "cyan" : "";
+  const style = i === 4 || i === 5 ? "complete" : i === 6 ? "current" : "";
+  const color = i === 4 || i === 5 ? "green" : i === 6 ? "cyan" : "";
   return `<li class="${style}"><strong class="${color}">Missão 0${i+1}</strong>${summary}</li>`;
 }).join("");
-$("december").innerHTML = [5, 4, 3].map(number => `
-  <div class="risk"><b>Dezembro/2026 — Missão 0${number} · resultado reportado</b>
+$("december").innerHTML = [7, 6, 5, 4, 3].map(number => `
+  <div class="risk"><b>Dezembro/2026 — Missão 0${number} · ${number >= 6 ? "painel executivo" : "resultado reportado"}</b>
     <small>${missions[number-1]}</small></div>`).join("");
 
 const benchmarks = [
@@ -229,20 +286,111 @@ const benchmarks = [
   ["Concorrente", "60 consultas", "ms", [495.89, 910.65, 974.66]],
   ["Cold start", "3 amostras", "s", [63.62, 71.97, 71.97]]
 ];
+const operational = [
+  ["Aquecida", "100 consultas", "ms", [172.41, 370.58, 702.01]],
+  ["Concorrente", "60 consultas", "ms", [552.43, 1083.06, 1476.87]],
+  ["Cold start", "3 amostras", "ms", [23567.44, 34891.99, 34891.99]]
+];
+const decimal = (value, digits=2) => value.toLocaleString("pt-BR", {minimumFractionDigits:digits, maximumFractionDigits:digits});
 const percentiles = ["P50", "P95", "P99"];
-$("latency").innerHTML = benchmarks.map(([mode, sample, unit, values]) => {
-  const limit = unit === "ms" ? 1000 : 80;
-  const bars = values.map((value, i) => `
-    <div class="barline"><span>${percentiles[i]}</span>
-      <div class="track" aria-hidden="true"><div class="fill" style="width:${100 * value / limit}%"></div></div>
-      <b>${value.toFixed(2).replace(".", ",")} ${unit}</b>
-    </div>`).join("");
-  return `<article><strong>${mode} · ${sample}</strong>${bars}</article>`;
-}).join("");
+function renderLatency(target, samples, warmScale, coldScale) {
+  $(target).innerHTML = samples.map(([mode, sample, unit, values]) => {
+    const limit = mode === "Cold start" ? coldScale : warmScale;
+    const bars = values.map((value, i) => `
+      <div class="barline"><span>${percentiles[i]}</span>
+        <div class="track" aria-hidden="true"><div class="fill" style="width:${100 * value / limit}%"></div></div>
+        <b>${decimal(value)} ${unit}</b>
+      </div>`).join("");
+    return `<article><strong>${mode} · ${sample}</strong>${bars}</article>`;
+  }).join("");
+}
+renderLatency("latency", benchmarks, 1000, 80);
+renderLatency("round2", operational, 1500, 40000);
 
 const fronts=[...new Set(DATA.map(x=>x.Frente))].sort();fronts.forEach(x=>{$("fFront").innerHTML+=`<option>${esc(x)}</option>`});
 const statuses=["Concluído","Em andamento","Bloqueado","Não iniciado"];const colors=["#3ddfb4","#428cff","#ff777c","#576e85"];
-function filtered(){let f=$("fFront").value,s=$("fStatus").value,p=$("fPriority").value,q=$("fText").value.toLowerCase();return DATA.filter(x=>(!f||x.Frente===f)&&(!s||x.Status===s)&&(!p||x.Prioridade===p)&&(!q||JSON.stringify(x).toLowerCase().includes(q)))}
+// O snapshot DATA não é alterado. Somente estas entregas foram reavaliadas.
+const revisions = {
+  "CYP-02": {progress:50, evidence:"Execução Cypress real e evidências locais. Integração automática ao backend pendente."},
+  "REP-03": {progress:25, evidence:"Executor comprova persistência e identificação das rodadas. Trilha integral de auditoria pendente."},
+  "OPS-02": {progress:50, evidence:"Instalação isolada, dependências fixadas e documentação operacional. Pendem instalação sem caches e suporte em ambiente independente."}
+};
+const progress = "Progresso (%)";
+const current = DATA.map(row => {
+  const change = revisions[row.ID];
+  return change ? {...row, Status:"Em andamento", [progress]:change.progress} : row;
+});
+const total = rows => rows.reduce((sum,row) => sum + row[progress], 0);
+const mean = rows => total(rows) / rows.length;
+const delta = mean(current) - mean(DATA);
+function metric(label,value,hint,color) {
+  return `<div class="card kpi"><div class="k">${label}</div><div class="v ${color}">${value}</div><div class="hint">${hint}</div></div>`;
+}
+$("trend").innerHTML = [
+  metric("Histórico · outubro",decimal(mean(DATA),1)+"%",decimal(total(DATA),0)+" pontos",""),
+  metric("Estimativa gerencial · dezembro",decimal(mean(current),1)+"%",decimal(total(current),0)+" pontos","cyan"),
+  metric("Evolução",(delta>0?"+":"")+decimal(delta)+" pp","Pontos percentuais","green")
+].join("");
+function bar(value,color="") {
+  return `<div class="track" aria-hidden="true"><div class="fill" style="width:${value}%;${color ? "background:"+color : ""}"></div></div>`;
+}
+$("comparison").innerHTML = fronts.map(front => {
+  const pair = [DATA,current].map((rows,i) => {
+    const score = mean(rows.filter(row => row.Frente === front));
+    return `<div class="pair">${i?"Dez":"Out"}${bar(score)}<b>${decimal(score)}%</b></div>`;
+  }).join("");
+  return `<div class="compare"><strong>${esc(front)}</strong>${pair}</div>`;
+}).join("");
+$("mapped").textContent = `${current.length} entregas mapeadas · outubro e dezembro`;
+$("distribution").innerHTML = statuses.map((status,i) => {
+  const count = rows => rows.filter(row => row.Status === status).length;
+  const n = count(current);
+  return `<div class="pair"><span>${status}<small>Outubro · ${count(DATA)}</small></span>
+    ${bar(100*n/current.length,colors[i])}<b>${n}</b></div>`;
+}).join("");
+const previous = new Map(DATA.map(row => [row.ID,row]));
+const revised = current.filter(row => revisions[row.ID]);
+$("revisions").innerHTML = revised.map(row => `
+  <div class="risk"><b>${row.ID} · ${previous.get(row.ID)[progress]}% → ${row[progress]}%</b>
+  <small>${revisions[row.ID].evidence}</small></div>`).join("");
+$("coverage").textContent = `${revised.length} reclassificações. As outras ${current.length-revised.length} entregas mantêm a última referência histórica, sem nova homologação integral. Os filtros desta matriz usam o estado de dezembro e não alteram os gráficos globais.`;
+
+function selectRows(rows,prefix) {
+  const read = key => $(prefix+key).value;
+  const query = read("Text").trim().toLowerCase();
+  return rows.filter(row => ["Front","Status","Priority"].every((key,i) =>
+    !read(key) || read(key) === row[["Frente","Status","Prioridade"][i]]) &&
+    (!query || (JSON.stringify(row)+(prefix==="m" ? revisions[row.ID]?.evidence || "" : "")).toLowerCase().includes(query)));
+}
+function filtered(){return selectRows(DATA,"f")}
+function showMatrix() {
+  const rows = selectRows(current,"m");
+  $("matches").textContent = `${rows.length} de ${current.length} entregas · ${rows.filter(row=>revisions[row.ID]).length} reclassificadas`;
+  const state = row => `<b>${row[progress]}%</b><br>${esc(row.Status)}`;
+  $("currentRows").innerHTML = rows.map(row => {
+    const change = revisions[row.ID];
+    return `<tr class="${change?"changed":""}"><td>${row.ID}</td>
+      <td>${esc(row.Frente)}<br><b>${esc(row["Entrega / meta"])}</b></td>
+      <td>${state(previous.get(row.ID))}</td><td>${state(row)}</td>
+      <td>${change ? '<b class="cyan">Reclassificada</b><br>'+esc(change.evidence) : "Referência de outubro"}</td></tr>`;
+  }).join("");
+}
+for (const key of ["Front","Status","Priority","Text"]) {
+  const control = $("f"+key).cloneNode(true);
+  control.id = "m"+key;
+  control.setAttribute("aria-label",control.getAttribute("aria-label")+" · dezembro");
+  control.addEventListener(key==="Text"?"input":"change",showMatrix);
+  $("controls").append(control);
+}
+const clearMatrix = document.createElement("button");
+clearMatrix.textContent = "Limpar matriz";
+clearMatrix.onclick = () => {
+  $("controls").querySelectorAll("input,select").forEach(control => control.value="");
+  showMatrix();
+};
+$("controls").append(clearMatrix);
+showMatrix();
+
 function render(){let a=filtered(),n=a.length,co=s=>a.filter(x=>x.Status===s).length,done=co("Concluído"),doing=co("Em andamento"),blocked=co("Bloqueado"),not=co("Não iniciado"),pr=n?a.reduce((v,x)=>v+x["Progresso (%)"],0)/n:0;
 $("kTotal").textContent=n;$("kDone").textContent=done;$("kDonePct").textContent=n?(done/n*100).toFixed(1).replace(".",",")+"% das entregas":"—";$("kDoing").textContent=doing;$("kBlocked").textContent=blocked;$("kProgress").textContent=pr.toFixed(1).replace(".",",")+"%";$("foundCount").textContent=n;
 let groups=[...new Set(a.map(x=>x.Frente))].sort();$("frontbars").innerHTML=groups.map(g=>{let rows=a.filter(x=>x.Frente===g),v=rows.reduce((s,x)=>s+x["Progresso (%)"],0)/rows.length;return `<div class="barline"><span>${esc(g)}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><b>${v.toFixed(0)}%</b></div>`}).join("")||'<p class="note">Sem atividades nesse filtro.</p>';
