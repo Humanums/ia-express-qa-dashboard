@@ -1,6 +1,6 @@
 # Missão 07-C · Evolução executiva
 
-28/12/2026 · Implementação local em `feature/dashboard-executivo-missao-07`, base `3bae4c53adce72f4123c6fd6945ab338ba5e804a`. Homologação final concluída, sem PR da Missão 07. O PR #2 integrou a Missão 06, cuja publicação no GitHub Pages foi informada na especificação.
+28/12/2026 · Implementação local em `feature/dashboard-executivo-missao-07`, base `3bae4c53adce72f4123c6fd6945ab338ba5e804a`. Homologação final concluída; posteriormente, o PR #3 integrou a Missão 07 em `32861f3` e o GitHub Pages publicou o painel em 28/12/2026. O PR #2 integrou a Missão 06, cuja publicação no GitHub Pages foi informada na especificação.
 
 ## Fontes e pareceres
 
@@ -51,4 +51,8 @@ Validação dirigida no Edge offline com 44/44 verificações direcionadas, sepa
 
 O Product Owner e o Gerente de Engenharia homologaram a Missão 07-C e autorizaram exclusivamente o commit local dos oito arquivos revisados. Permanecem a estimativa gerencial de 60,3%, as limitações técnicas e o GO restrito ao piloto local sintético.
 
-O fechamento atualizou os textos de status e a documentação. Foram preservados os resultados anteriores de 160/160 asserções da suíte completa e, em rodada separada, 44/44 verificações direcionadas. As suítes não foram repetidas nesta etapa porque não houve mudança de lógica. Aguardar nova autorização conjunta para push, merge ou publicação.
+O fechamento atualizou os textos de status e a documentação. Foram preservados os resultados anteriores de 160/160 asserções da suíte completa e, em rodada separada, 44/44 verificações direcionadas. As suítes não foram repetidas nesta etapa porque não houve mudança de lógica. À época, aguardava-se nova autorização conjunta para push, merge ou publicação.
+
+## Publicação e hotfix 07-D · 28/12/2026
+
+PR #3 integrado à main (`32861f34b173835559a82ff771b8496d2f9aec46`). [Implantação Pages #6](https://github.com/Humanums/ia-express-qa-dashboard/actions/runs/52297784577) concluída com sucesso. Em acesso ao painel público foram conferidos 57,2%, 60,3%, +3,10 pp, 29 entregas, pesquisa CYP-02 (1 resultado) e limpeza (29 resultados). O selo ainda dizia implementação local; corrigidos os três textos de status no hotfix 07-D (`15299c8`). O diff do HTML foi conferido, sem outras mudanças. As suítes anteriores não foram reexecutadas. Divulgação institucional não realizada.

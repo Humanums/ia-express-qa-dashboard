@@ -12,4 +12,4 @@ A coleção `missions` alimenta a linha do tempo e os marcos de dezembro das Mis
 
 A base histórica permanece em `DATA`. O objeto `revisions` registra as três revisões de dezembro e gera `current`. Os indicadores globais usam a matriz integral. A pesquisa da matriz usa o estado de dezembro. Os filtros do snapshot continuam recalculando somente a visão histórica. A coleção `operational` registra a segunda rodada separadamente.
 
-A Missão 06 foi publicada no GitHub Pages. A Missão 07-C foi homologada em 28/12/2026 para commit local. Ver [fontes e critérios](relatorios-tecnicos/MISSAO-07.md).
+A Missão 06 foi publicada no GitHub Pages. A Missão 07-C foi homologada em 28/12/2026 e publicada após o PR #3 (merge `32861f3`). O hotfix 07-D regulariza os textos de status. Ver [fontes e critérios](relatorios-tecnicos/MISSAO-07.md).

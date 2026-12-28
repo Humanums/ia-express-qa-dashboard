@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 28/12/2026 · Hotfix 07-D · status público
+
+- PR #3 integrado à main em `32861f3`, implantação GitHub Pages #6 concluída com sucesso. O painel público foi conferido com 57,2%, 60,3%, +3,10 pp, 29 entregas e filtro CYP-02 com limpeza funcional.
+- Selo, card, histórico e próximos marcos alinhados à publicação efetiva. Somente textos atualizados; métricas e lógica preservadas. Divulgação institucional ainda depende de autorização.
+
 ## 28/12/2026 · Missão 07-C · homologação final
 
 - Histórico ampliado com os marcos das Missões 06 e 07. Suíte completa com 160/160 asserções e validação direcionada com 44/44 verificações. Autorizado apenas o commit local.

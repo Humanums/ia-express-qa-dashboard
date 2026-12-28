@@ -4,7 +4,7 @@ As entregas históricas permanecem no [snapshot de outubro](index.html#snapshot)
 
 ## Pendências de 28/12/2026
 
-- Aguardar nova autorização conjunta para envio, merge ou publicação da [Missão 07-C](docs/relatorios-tecnicos/MISSAO-07.md).
+- Aguardar autorização para divulgação institucional da [Missão 07-C](docs/relatorios-tecnicos/MISSAO-07.md), já publicada no GitHub Pages.
 - CYP-02 · validar integração automática ao backend.
 - REP-03 · completar a trilha de auditoria das rodadas.
 - OPS-02 · validar instalação sem caches e suporte em ambiente independente.
